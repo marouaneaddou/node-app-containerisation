@@ -6,32 +6,54 @@ const port = 3000;
 
 app.get('/', (req, res) => {
   res.send(`
-    <html>
-        <head>
-          <title>App Example</title>
-        </head>
-        <style>
-        * {
-            margin: 0;
-            padding: 0;
-            background-color: black;
-        }
+<html>
+  <head>
+    <title>Node App</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        background-color: #111;
+        font-family: Arial, sans-serif;
+      }
 
-        h1 {
-            color: red;
-            font-size: 50px;
-            transform: translate(-50%, -50%);
-            top: 50%;
-            left: 50%;
-            font-weight: bold;
-            position: absolute;
-        }
+      body {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+      }
+
+      .container {
+        text-align: center;
+        color: #ff4c4c;
+        background-color: #222;
+        padding: 40px 60px;
+        border-radius: 12px;
+        box-shadow: 0 0 20px rgba(255, 76, 76, 0.5);
+      }
+
+      h1 {
+        font-size: 48px;
+        margin-bottom: 20px;
+      }
+
+      p {
+        font-size: 24px;
+        color: #ff9999;
+      }
     </style>
-        <body>
-          <h1>Welcome to app name ${os.hostname()}</h1>
-        </body>
-    </html>
-  `);
+  </head>
+  <body>
+    <div class="container">
+      <h1>App Name: ${os.hostname().split('-')[0]}</h1>
+      <p>ID: ${os.hostname()}</p>
+    </div>
+  </body>
+</html>
+`);
+
 });
 
 app.listen(port, () => {
